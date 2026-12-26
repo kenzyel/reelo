@@ -1,0 +1,33 @@
+appId: com.reelo.desktop
+productName: Reelo Desktop
+electronVersion: "35.7.5"
+copyright: Copyright © 2026 Reelo
+directories:
+  output: release
+files:
+  - dist/**/*
+  - package.json
+extraResources:
+  - from: ../web/out
+    to: web-out
+  - from: ../../services/engine/reelo_engine
+    to: engine/reelo_engine
+  - from: ../../packages/remotion
+    to: remotion
+    filter:
+      - "**/*"
+      - "!node_modules/.cache/**"
+  # Remotion runtime dependencies: packaged main.ts sets REELO_REMOTION_DIR
+  # to resources/remotion and configures NODE_PATH when resources/remotion/node_modules exists.
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "${productName}-${version}-Setup-x64.${ext}"
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Reelo Desktop

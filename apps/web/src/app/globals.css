@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --reelo-bg: #09090b;
+  --reelo-sidebar: #0c0c0e;
+  --reelo-surface: #111114;
+  --reelo-surface-subtle: #18181b;
+  --reelo-border: rgba(255, 255, 255, 0.07);
+  --reelo-text: #f4f4f5;
+  --reelo-muted: #a1a1aa;
+  --reelo-accent-violet: #a78bfa;
+  --reelo-accent-emerald: #34d399;
+  --reelo-accent-amber: #fbbf24;
+  --reelo-accent-rose: #fb7185;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--reelo-bg);
+  color: var(--reelo-text);
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Obsidian Editorial Studio surface utilities */
+.reelo-surface {
+  background-color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.reelo-surface-subtle {
+  background-color: rgba(24, 24, 27, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Back-compat aliases mapped cleanly to Obsidian surfaces */
+.reelo-canvas-glow {
+  background-color: #09090b;
+}
+
+.reelo-glass {
+  background-color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.reelo-glass-subtle {
+  background-color: rgba(24, 24, 27, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Custom subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}

@@ -1,0 +1,21 @@
+{
+  "name": "reelo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reelo Desktop — Local-first AI short-form video workspace",
+  "workspaces": [
+    "apps/web",
+    "apps/desktop",
+    "packages/remotion"
+  ],
+  "scripts": {
+    "dev": "npm --workspace apps/desktop run dev",
+    "dev:engine": "services\\engine\\.venv\\Scripts\\uvicorn.exe reelo_engine.main:app --host 127.0.0.1 --port 8765 --reload",
+    "dev:web": "npm --workspace apps/web run dev",
+    "build:web": "npm --workspace apps/web run build",
+    "build:desktop": "npm --workspace apps/desktop run build",
+    "build:exe": "npm run build:web && npm --workspace apps/desktop run package:win",
+    "test:engine": "services\\engine\\.venv\\Scripts\\pytest.exe services/engine/tests -v",
+    "test": "npm run test:engine && npm --workspace packages/remotion test && npm --workspace apps/web test && npm --workspace apps/desktop test"
+  }
+}
